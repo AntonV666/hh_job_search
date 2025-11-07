@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  hh_jobs_bot:
+    build: .
+    container_name: hh_jobs_bot
+    env_file: .env
+    restart: unless-stopped
+    # Логи и артефакты на хост
+    volumes:
+      - ./logs:/app/logs
+    # Боту не нужен открытый порт: исходящие запросы в Telegram/HH
+    # networks/extra options можно добавить по желанию
